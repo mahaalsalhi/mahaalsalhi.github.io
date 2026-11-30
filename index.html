@@ -1,2 +1,498 @@
-&lt;!DOCTYPE html&gt;
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maha Alsalhi | Cybersecurity Engineering, George Mason University</title>
+  <meta name="description" content="Maha Alsalhi is a cybersecurity engineering student at George Mason University (GMU) working where security meets diplomacy: secure AI, AI governance, and cyber policy.">
+  <meta name="author" content="Maha Alsalhi">
+  <meta property="og:title" content="Maha Alsalhi | Cybersecurity Engineering, GMU">
+  <meta property="og:description" content="Where security meets diplomacy: secure AI, AI governance, and cyber policy.">
+  <meta property="og:type" content="profile">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Maha Alsalhi",
+    "jobTitle": "Cybersecurity Engineering Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "George Mason University" },
+    "email": "mailto:mahalsalhii@gmail.com",
+    "url": "https://mahaalsalhi.github.io",
+    "sameAs": [
+      "https://www.linkedin.com/in/maha-b-alsalhi-50700231b",
+      "https://github.com/mahaalsalhi"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f8fd;
+      --grid: rgba(120, 155, 205, 0.08);
+      --ink: #28374f;
+      --blue: #4f6f9e;
+      --mist: #d6e3f4;
+      --powder: #e8f0fa;
+      --periwinkle: #a9bde6;
+      --white: #fbfdff;
+      --serif: "Fraunces", Georgia, serif;
+      --mono: "IBM Plex Mono", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--serif);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.6;
+      font-size: 18px;
+      font-weight: 400;
+    }
+    a { color: inherit; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* ---------- top bar ---------- */
+    .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 6vw; color: var(--blue);
+    }
+    .bar nav a { margin-left: 26px; text-decoration: none; }
+    .bar nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      padding: 56px 6vw 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4vw;
+      align-items: center;
+    }
+    .coords { color: var(--blue); margin-bottom: 18px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--blue); color: var(--blue);
+      padding: 7px 14px; border-radius: 30px; margin-bottom: 22px;
+    }
+    .badge::before { content: "●"; color: #3fa066; font-size: 0.7rem; }
+    h1 {
+      font-size: clamp(3.4rem, 9vw, 7.4rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+    h1 em { font-style: italic; color: var(--blue); }
+    .lede {
+      margin-top: 30px; max-width: 30ch;
+      font-size: 1.35rem; font-style: italic; color: #2d3f5c;
+    }
+    .lede b { font-weight: 500; font-style: normal; color: var(--ink); }
+    .hero-cta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 11px 20px;
+      border-radius: 40px; font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase; transition: background .2s, color .2s;
+    }
+    .btn.solid { background: var(--blue); color: var(--white); border: 1px solid var(--blue); }
+    .btn.solid:hover { background: #3c5c89; }
+    .btn.outline { border: 1px solid var(--blue); color: var(--blue); }
+    .btn.outline:hover { background: var(--blue); color: var(--white); }
+
+    /* route map */
+    .map {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: 4px;
+      padding: 18px;
+      box-shadow: 10px 10px 0 var(--powder);
+      transform: rotate(1.2deg);
+    }
+    .map svg { width: 100%; height: auto; display: block; }
+    .map .caption { display: flex; justify-content: space-between; color: var(--blue); margin-top: 10px; }
+    .route { stroke-dasharray: 6 7; animation: fly 30s linear infinite; }
+    @keyframes fly { to { stroke-dashoffset: -400; } }
+    .pulse { animation: pulse 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    @keyframes pulse { 0%,100% { opacity: .25; transform: scale(1); } 50% { opacity: .6; transform: scale(1.6); } }
+
+    /* ---------- ticker ---------- */
+    .ticker {
+      margin: 50px 0 0;
+      border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist);
+      background: var(--powder);
+      overflow: hidden; white-space: nowrap;
+      color: var(--blue);
+    }
+    .ticker div { display: inline-block; padding: 14px 0; animation: slide 40s linear infinite; }
+    .ticker span { margin: 0 26px; }
+    .ticker span::before { content: "◆"; margin-right: 26px; color: var(--periwinkle); }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- sections ---------- */
+    section { padding: 96px 6vw 0; }
+    .label { display: flex; align-items: baseline; gap: 18px; margin-bottom: 40px; }
+    .label .num { font-family: var(--serif); font-style: italic; font-size: 3rem; color: var(--periwinkle); line-height: 1; }
+    .label h2 { font-weight: 400; font-size: 2rem; letter-spacing: -0.01em; }
+    .label .rule { flex: 1; height: 1px; background: var(--mist); }
+
+    .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5vw; }
+    .about .pull {
+      font-size: 1.9rem; font-style: italic; line-height: 1.25; color: var(--blue);
+      border-left: 3px solid var(--periwinkle); padding-left: 24px; align-self: start;
+    }
+    .about p + p { margin-top: 18px; }
+    .facts { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mist); border: 1px solid var(--mist); }
+    .facts div { background: var(--white); padding: 16px; }
+    .facts .mono { color: var(--blue); display: block; margin-bottom: 4px; }
+    .facts strong { font-weight: 500; font-size: 1.05rem; }
+
+    /* case files */
+    .files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
+    .file { position: relative; padding-top: 30px; }
+    .file .tab {
+      position: absolute; top: 0; left: 0;
+      background: var(--mist); color: var(--ink);
+      padding: 7px 16px 9px; border-radius: 6px 6px 0 0;
+    }
+    .file .body {
+      background: var(--white); border: 1px solid var(--mist);
+      border-radius: 0 6px 6px 6px; padding: 26px 24px 28px;
+      height: 100%;
+      transition: transform .25s ease, box-shadow .25s ease;
+      display: flex; flex-direction: column;
+    }
+    .file:hover .body { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(31, 51, 82, .45); }
+    .file h3 { font-weight: 500; font-size: 1.3rem; line-height: 1.25; margin-bottom: 8px; }
+    .file .where { color: var(--blue); margin-bottom: 14px; display: block; }
+    .file p { font-size: 1rem; flex: 1; }
+    .file .repo-link {
+      margin-top: 16px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none; color: var(--blue); border-top: 1px solid var(--mist);
+      padding-top: 12px; display: block;
+    }
+    .file .repo-link:hover { color: var(--ink); text-decoration: underline; }
+    .stamp {
+      position: absolute; top: 12px; right: 14px;
+      border: 1.5px solid var(--blue); color: var(--blue);
+      padding: 3px 9px; border-radius: 3px;
+      transform: rotate(-8deg); opacity: .75;
+      font-size: 0.62rem;
+    }
+
+    /* skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mist); border: 1px solid var(--mist); }
+    .skills-grid div { background: var(--white); padding: 22px 24px; }
+    .skills-grid .mono { color: var(--blue); display: block; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags span {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em;
+      background: var(--powder); border: 1px solid var(--mist); color: var(--ink);
+      padding: 5px 11px; border-radius: 20px;
+    }
+
+    /* leadership */
+    .lead {
+      display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center;
+      background: var(--white); border: 1px solid var(--mist); padding: 30px;
+      border-radius: 6px;
+    }
+    .lead .big { font-size: 4.4rem; font-style: italic; color: var(--periwinkle); line-height: 1; }
+    .lead h3 { font-weight: 500; font-size: 1.25rem; }
+    .lead .mono { color: var(--blue); }
+
+    /* contact */
+    .contact { padding-bottom: 80px; }
+    .envelope {
+      position: relative;
+      background: linear-gradient(135deg, #cfdff3 0%, #e4dcf3 100%); color: var(--ink);
+      padding: 64px 5vw; border-radius: 6px; overflow: hidden;
+    }
+    .envelope::before {
+      content: ""; position: absolute; inset: 10px;
+      border: 1px dashed rgba(107,143,196,.45); border-radius: 3px; pointer-events: none;
+    }
+    .envelope h2 { font-weight: 300; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; }
+    .envelope h2 em { color: var(--blue); }
+    .envelope .links { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .envelope .links a {
+      text-decoration: none; padding: 11px 20px; border: 1px solid var(--blue); background: rgba(255,255,255,.55);
+      border-radius: 40px; transition: background .2s, color .2s;
+    }
+    .envelope .links a:hover { background: var(--blue); color: var(--white); }
+    .envelope .links a.solid { background: var(--blue); color: var(--white); }
+    .envelope .links a.solid:hover { background: #3c5c89; }
+    .postmark {
+      position: absolute; right: 5vw; top: 50%; transform: translateY(-50%) rotate(12deg);
+      width: 150px; height: 150px; border-radius: 50%;
+      border: 2px solid rgba(107,143,196,.5);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--blue); line-height: 1.7;
+    }
+
+    footer { padding: 26px 6vw 40px; color: var(--blue); display: flex; justify-content: space-between; }
+
+    /* reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .hero, .about { grid-template-columns: 1fr; }
+      .files { grid-template-columns: 1fr; }
+      .facts, .skills-grid { grid-template-columns: 1fr; }
+      .postmark { display: none; }
+      .bar nav { display: none; }
+      .map { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .route, .pulse, .ticker div { animation: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar mono">
+    <span>M.A. — Portfolio</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="coords mono">38.83° N, 77.31° W &nbsp;→&nbsp; 24.71° N, 46.68° E</div>
+      <span class="badge mono">Open to Summer 2027 internships</span>
+      <h1>Maha<br><em>Alsalhi</em></h1>
+      <p class="lede">Cybersecurity engineer in training, working where <b>security</b> meets <b>diplomacy</b>.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="resume.pdf">Download résumé</a>
+        <a class="btn outline" href="https://github.com/mahaalsalhi">View GitHub</a>
+      </div>
+    </div>
+
+    <figure class="map" aria-label="World map connecting the United States and Saudi Arabia">
+      <svg id="worldmap" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="260" fill="#f6f9fd"/>
+        <text x="210" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#8fa8d8">USA ⇄ KSA</text>
+      </svg>
+      <figcaption class="caption mono"><span>Fig. 01 · USA ⇄ KSA</span><span>Building trust across borders</span></figcaption>
+    </figure>
+  </header>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div>
+      <span>Secure AI</span><span>AI Governance</span><span>Cyber Diplomacy</span><span>Critical Infrastructure</span><span>Cryptography</span><span>Incident Response</span><span>Wireless Security</span>
+      <span>Secure AI</span><span>AI Governance</span><span>Cyber Diplomacy</span><span>Critical Infrastructure</span><span>Cryptography</span><span>Incident Response</span><span>Wireless Security</span>
+    </div>
+  </div>
+
+  <section id="about" class="reveal">
+    <div class="label"><span class="num">01</span><h2>About</h2><span class="rule"></span></div>
+    <div class="about">
+      <p class="pull">“Security is ultimately about one question: who and what do we trust?”</p>
+      <div>
+        <p>Hi, I'm Maha. I'm a cybersecurity engineering student at George Mason University, continuing into GMU's accelerated master's program in cybersecurity engineering.</p>
+        <p>I'm drawn to the human side of security: how people, institutions, and countries decide what to trust. My interests sit where technology meets policy, especially secure and responsible AI, AI governance, and cyber diplomacy. I hope to help Saudi Arabia and its partners build technology that is both safe and trusted.</p>
+        <div class="facts">
+          <div><span class="mono">Studying</span><strong>B.S. Cybersecurity Eng.</strong></div>
+          <div><span class="mono">Next</span><strong>Accelerated M.S.</strong></div>
+          <div><span class="mono">Graduating</span><strong>2027 · 2028</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="label"><span class="num">02</span><h2>Technical Projects</h2><span class="rule"></span></div>
+    <div class="files">
+      <article class="file">
+        <span class="tab mono">File 101</span>
+        <div class="body">
+          <span class="stamp mono">Hands-on</span>
+          <h3>Web App Security — GreenThumb</h3>
+          <span class="where mono">CYSE 411 · Secure Software Engineering</span>
+          <p>Found and patched SQL injection and reflected/stored/DOM-based XSS in a vulnerable Node.js app, then hardened sessions with HttpOnly/SameSite cookies and a Content-Security-Policy. Wrote exploit scripts to prove each fix.</p>
+          <a class="repo-link" href="https://github.com/mahaalsalhi/ASSIG3-SUM26">View repo →</a>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tab mono">File 102</span>
+        <div class="body">
+          <span class="stamp mono">Hands-on</span>
+          <h3>Web App Security — CampusSwap</h3>
+          <span class="where mono">CYSE 411 · Secure Software Engineering</span>
+          <p>Closed a SQL injection auth bypass, a stored-XSS cookie-theft path, and a CSRF vulnerability on a funds-transfer endpoint using parameterized queries, output encoding, and a synchronizer token pattern.</p>
+          <a class="repo-link" href="https://github.com/mahaalsalhi/CYSE411-Assignment4">View repo →</a>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tab mono">File 103</span>
+        <div class="body">
+          <span class="stamp mono">Systems</span>
+          <h3>Buffer Overflow &amp; Race Conditions</h3>
+          <span class="where mono">CYSE 211 · Systems Security Labs</span>
+          <p>Investigated stack buffer-overflow exploitation and TOCTOU race conditions in Linux using GDB, and wrote multithreaded C programs to reproduce and close each vulnerability class.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <div class="label"><span class="num">03</span><h2>Selected Work</h2><span class="rule"></span></div>
+    <div class="files">
+      <article class="file">
+        <span class="tab mono">File 001</span>
+        <div class="body">
+          <span class="stamp mono">In progress</span>
+          <h3>Spillage-Safe Incident Response AI</h3>
+          <span class="where mono">Senior Capstone · Industry-sponsored</span>
+          <p>Designing secure, AI-assisted incident response for Controlled Unclassified Information (CUI) spillage, with AI that runs on customer-controlled systems. I've served as sponsor liaison, team lead, and system architecture lead, and co-authored the Readiness Assessment Framework.</p>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tab mono">File 002</span>
+        <div class="body">
+          <span class="stamp mono">Research</span>
+          <h3>CUI Spillage &amp; the Trust Boundary</h3>
+          <span class="where mono">Senior Seminar · Fall 2026</span>
+          <p>Research on how organizations should define the trust boundary when adopting AI tools that touch sensitive, controlled information.</p>
+        </div>
+      </article>
+      <article class="file">
+        <span class="tab mono">File 003</span>
+        <div class="body">
+          <span class="stamp mono">Case study</span>
+          <h3>Shamoon &amp; Saudi Aramco</h3>
+          <span class="where mono">Critical Infrastructure Protection</span>
+          <p>An analysis of the Shamoon attack on Saudi Aramco and what it teaches about defending energy-sector infrastructure.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label"><span class="num">04</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="skills-grid">
+      <div>
+        <span class="mono">Languages</span>
+        <div class="tags"><span>Python</span><span>SQL</span><span>C</span></div>
+      </div>
+      <div>
+        <span class="mono">Security tools</span>
+        <div class="tags"><span>Wireshark</span><span>Burp Suite</span><span>GDB</span><span>Splunk</span></div>
+      </div>
+      <div>
+        <span class="mono">Platform &amp; infra</span>
+        <div class="tags"><span>Linux</span><span>Git / GitHub</span><span>AWS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label"><span class="num">05</span><h2>Community</h2><span class="rule"></span></div>
+    <div class="lead">
+      <span class="big">5+</span>
+      <div>
+        <span class="mono">Saudi Student Association · GMU · 2025</span>
+        <h3>Events planned and organized</h3>
+        <p>Including Saudi National Day, a Saudi cultural showcase, and member gatherings that helped students feel at home.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <div class="label"><span class="num">06</span><h2>Contact</h2><span class="rule"></span></div>
+    <div class="envelope">
+      <h2>Let's build something<br><em>worth trusting.</em></h2>
+      <div class="links mono">
+        <a href="mailto:mahalsalhii@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/maha-b-alsalhi-50700231b">LinkedIn</a>
+        <a href="https://github.com/mahaalsalhi">GitHub</a>
+        <a class="solid" href="resume.pdf">Résumé (PDF)</a>
+      </div>
+      <div class="postmark mono">Open to<br>2027<br>internships</div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>© 2026 Maha Alsalhi</span>
+    <span>Virginia ⇄ Riyadh</span>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script>
+  (async function () {
+    try {
+      const W = 420, H = 260;
+      const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      const countries = topojson.feature(world, world.objects.countries).features;
+      const home = { "840": "usa", "682": "ksa" };
+      const va = [-77.31, 38.83], ry = [46.68, 24.71];
+
+      const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], {
+        type: "Feature",
+        geometry: { type: "MultiPoint", coordinates: [[-128, 56], [62, 56], [-128, 8], [62, 8]] }
+      });
+      const path = d3.geoPath(proj);
+      const svg = d3.select("#worldmap");
+      svg.selectAll("*").remove();
+
+      svg.append("defs").append("pattern")
+        .attr("id", "dots").attr("width", 7).attr("height", 7).attr("patternUnits", "userSpaceOnUse")
+        .append("circle").attr("cx", 1.5).attr("cy", 1.5).attr("r", 0.8).attr("fill", "#d3e0f1");
+      svg.append("rect").attr("width", W).attr("height", H).attr("fill", "url(#dots)");
+      svg.append("path").attr("d", path(d3.geoGraticule10()))
+        .attr("fill", "none").attr("stroke", "#dbe6f4").attr("stroke-width", 0.5);
+
+      svg.append("g").selectAll("path").data(countries).join("path")
+        .attr("d", path)
+        .attr("fill", d => home[d.id] ? "#b4cbea" : "#e9f0f9")
+        .attr("stroke", d => home[d.id] ? "#6b8fc4" : "#fbfdff")
+        .attr("stroke-width", d => home[d.id] ? 0.9 : 0.4);
+
+      // great-circle route
+      svg.append("path").attr("class", "route")
+        .attr("d", path({ type: "LineString", coordinates: [va, ry] }))
+        .attr("fill", "none").attr("stroke", "#4f6f9e").attr("stroke-width", 1.5);
+
+      // lock at midpoint
+      const mid = proj(d3.geoInterpolate(va, ry)(0.5));
+      const lock = svg.append("g").attr("transform", `translate(${mid[0]} ${mid[1] - 10})`);
+      lock.append("rect").attr("x", -9).attr("y", 0).attr("width", 18).attr("height", 14).attr("rx", 3)
+        .attr("fill", "#fbfdff").attr("stroke", "#3f6fa8").attr("stroke-width", 1.3);
+      lock.append("path").attr("d", "M-5 0 V-4 A5 5 0 0 1 5 -4 V0")
+        .attr("fill", "none").attr("stroke", "#3f6fa8").attr("stroke-width", 1.3);
+      lock.append("circle").attr("cx", 0).attr("cy", 7).attr("r", 1.7).attr("fill", "#3f6fa8");
+
+      [[va, "VIRGINIA, USA", 0], [ry, "RIYADH, KSA", 1.3]].forEach(([c, label, delay]) => {
+        const [x, y] = proj(c);
+        svg.append("circle").attr("class", "pulse").attr("cx", x).attr("cy", y).attr("r", 8)
+          .attr("fill", "#8fb0dc").style("animation-delay", delay + "s");
+        svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 3.5)
+          .attr("fill", "#1f3352").attr("stroke", "#fbfdff").attr("stroke-width", 1.2);
+        svg.append("text").attr("x", x).attr("y", y + 20).attr("text-anchor", "middle")
+          .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 8.5)
+          .attr("letter-spacing", 1.2).attr("font-weight", 500).attr("fill", "#1f3352")
+          .attr("paint-order", "stroke").attr("stroke", "#f6f9fd").attr("stroke-width", 3)
+          .text(label);
+      });
+    } catch (e) { /* map data unavailable: keep the simple fallback */ }
+  })();
+  </script>
+</body>
+</html>

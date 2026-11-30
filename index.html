@@ -6,9 +6,13 @@
   <title>Maha Alsalhi | Cybersecurity Engineering, George Mason University</title>
   <meta name="description" content="Maha Alsalhi is a cybersecurity engineering student at George Mason University (GMU) working where security meets diplomacy: secure AI, AI governance, and cyber policy.">
   <meta name="author" content="Maha Alsalhi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mahaalsalhi.github.io/">
   <meta property="og:title" content="Maha Alsalhi | Cybersecurity Engineering, GMU">
   <meta property="og:description" content="Where security meets diplomacy: secure AI, AI governance, and cyber policy.">
   <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://mahaalsalhi.github.io/">
+  <meta name="theme-color" content="#f4f8fd">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -16,12 +20,14 @@
     "name": "Maha Alsalhi",
     "jobTitle": "Cybersecurity Engineering Student",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "George Mason University" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "George Mason University" },
     "email": "mailto:mahalsalhii@gmail.com",
     "url": "https://mahaalsalhi.github.io",
     "sameAs": [
       "https://www.linkedin.com/in/maha-b-alsalhi-50700231b",
       "https://github.com/mahaalsalhi"
-    ]
+    ],
+    "knowsAbout": ["Cybersecurity Engineering", "AI Governance", "Secure Software Development", "Cyber Policy"]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +43,7 @@
       --powder: #e8f0fa;
       --periwinkle: #a9bde6;
       --white: #fbfdff;
+      --gold: #b68a3e;
       --serif: "Fraunces", Georgia, serif;
       --mono: "IBM Plex Mono", "Courier New", monospace;
     }
@@ -55,6 +62,13 @@
       font-weight: 400;
     }
     a { color: inherit; }
+    a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--ink); color: var(--white); padding: 12px 20px; border-radius: 0 0 6px 0;
+      font-family: var(--mono); font-size: 0.8rem;
+    }
+    .skip-link:focus { left: 0; }
     .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
 
     /* ---------- top bar ---------- */
@@ -64,6 +78,10 @@
     }
     .bar nav a { margin-left: 26px; text-decoration: none; }
     .bar nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .bar .bar-linkedin {
+      border: 1px solid var(--blue); padding: 6px 14px; border-radius: 30px; text-decoration: none;
+    }
+    .bar .bar-linkedin:hover { background: var(--blue); color: var(--white); }
 
     /* ---------- hero ---------- */
     .hero {
@@ -151,6 +169,32 @@
     .facts .mono { color: var(--blue); display: block; margin-bottom: 4px; }
     .facts strong { font-weight: 500; font-size: 1.05rem; }
 
+    /* featured capstone spotlight */
+    .spotlight {
+      display: grid; grid-template-columns: auto 1fr; gap: 36px;
+      background: var(--white); border: 1px solid var(--mist); border-radius: 8px;
+      padding: 38px; position: relative; overflow: hidden;
+    }
+    .spotlight::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+      background: linear-gradient(90deg, var(--blue), var(--periwinkle), var(--gold));
+    }
+    .spotlight .ribbon {
+      writing-mode: vertical-rl; text-orientation: mixed; color: var(--gold);
+      border-left: 2px solid var(--gold); padding-left: 10px; align-self: start;
+      letter-spacing: 0.18em;
+    }
+    .spotlight h3 { font-size: 1.9rem; font-weight: 500; margin-bottom: 6px; }
+    .spotlight .where { color: var(--blue); display: block; margin-bottom: 18px; }
+    .spotlight ul { margin-top: 14px; padding-left: 20px; }
+    .spotlight li { margin-bottom: 8px; font-size: 1rem; }
+    .spotlight .roles { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .spotlight .roles span {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em;
+      background: var(--powder); border: 1px solid var(--mist); color: var(--ink);
+      padding: 5px 11px; border-radius: 20px;
+    }
+
     /* case files */
     .files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
     .file { position: relative; padding-top: 30px; }
@@ -184,6 +228,35 @@
       font-size: 0.62rem;
     }
 
+    /* education / achievements */
+    .achieve-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .achieve-card {
+      background: var(--white); border: 1px solid var(--mist); border-radius: 6px; padding: 26px;
+    }
+    .achieve-card .mono { color: var(--blue); display: block; margin-bottom: 10px; }
+    .achieve-card h3 { font-weight: 500; font-size: 1.15rem; margin-bottom: 8px; }
+    .achieve-card p { font-size: 0.98rem; }
+    .achieve-card ul { margin-top: 6px; padding-left: 18px; font-size: 0.95rem; }
+    .achieve-card li { margin-bottom: 4px; }
+
+    /* certifications */
+    .cert-row {
+      display: flex; align-items: center; gap: 22px;
+      background: var(--white); border: 1px solid var(--mist); border-radius: 6px; padding: 24px 28px;
+    }
+    .cert-row .cert-mark {
+      font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--gold); flex-shrink: 0;
+    }
+    .cert-row h3 { font-weight: 500; font-size: 1.1rem; }
+    .cert-row .mono { color: var(--blue); }
+
+    /* insights / research */
+    .insights-placeholder {
+      background: var(--white); border: 1px dashed var(--periwinkle); border-radius: 6px;
+      padding: 40px; text-align: center; color: var(--blue);
+    }
+    .insights-placeholder .mono { display: block; margin-bottom: 10px; }
+
     /* skills */
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mist); border: 1px solid var(--mist); }
     .skills-grid div { background: var(--white); padding: 22px 24px; }
@@ -196,14 +269,16 @@
     }
 
     /* leadership */
+    .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .lead {
-      display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center;
-      background: var(--white); border: 1px solid var(--mist); padding: 30px;
+      display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+      background: var(--white); border: 1px solid var(--mist); padding: 26px;
       border-radius: 6px;
     }
-    .lead .big { font-size: 4.4rem; font-style: italic; color: var(--periwinkle); line-height: 1; }
-    .lead h3 { font-weight: 500; font-size: 1.25rem; }
+    .lead .big { font-size: 3.6rem; font-style: italic; color: var(--periwinkle); line-height: 1; }
+    .lead h3 { font-weight: 500; font-size: 1.15rem; }
     .lead .mono { color: var(--blue); }
+    .lead p { font-size: 0.95rem; margin-top: 4px; }
 
     /* contact */
     .contact { padding-bottom: 80px; }
@@ -244,6 +319,9 @@
       .hero, .about { grid-template-columns: 1fr; }
       .files { grid-template-columns: 1fr; }
       .facts, .skills-grid { grid-template-columns: 1fr; }
+      .achieve-grid, .lead-grid { grid-template-columns: 1fr; }
+      .spotlight { grid-template-columns: 1fr; }
+      .spotlight .ribbon { writing-mode: horizontal-tb; border-left: none; border-bottom: 2px solid var(--gold); padding-left: 0; padding-bottom: 8px; }
       .postmark { display: none; }
       .bar nav { display: none; }
       .map { transform: none; }
@@ -255,31 +333,36 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="bar mono">
     <span>M.A. — Portfolio</span>
-    <nav>
+    <nav aria-label="Primary">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#capstone">Capstone</a>
+      <a href="#education">Education</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
+      <a class="bar-linkedin" href="https://www.linkedin.com/in/maha-b-alsalhi-50700231b" target="_blank" rel="noopener">LinkedIn ↗</a>
     </nav>
   </div>
 
-  <header class="hero">
+  <header class="hero" id="main">
     <div>
       <div class="coords mono">38.83° N, 77.31° W &nbsp;→&nbsp; 24.71° N, 46.68° E</div>
       <span class="badge mono">Open to Summer 2027 internships</span>
       <h1>Maha<br><em>Alsalhi</em></h1>
       <p class="lede">Cybersecurity engineer in training, working where <b>security</b> meets <b>diplomacy</b>.</p>
       <div class="hero-cta">
-        <a class="btn solid" href="resume.pdf">Download résumé</a>
-        <a class="btn outline" href="https://github.com/mahaalsalhi">View GitHub</a>
+        <a class="btn solid" href="https://www.linkedin.com/in/maha-b-alsalhi-50700231b" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn outline" href="resume.pdf">Download résumé</a>
+        <a class="btn outline" href="https://github.com/mahaalsalhi" target="_blank" rel="noopener">View GitHub</a>
       </div>
     </div>
 
     <figure class="map" aria-label="World map connecting the United States and Saudi Arabia">
-      <svg id="worldmap" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <svg id="worldmap" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Route connecting Virginia, USA and Riyadh, Saudi Arabia</title>
         <rect width="420" height="260" fill="#f6f9fd"/>
         <text x="210" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#8fa8d8">USA ⇄ KSA</text>
       </svg>
@@ -310,8 +393,74 @@
     </div>
   </section>
 
+  <section id="capstone" class="reveal">
+    <div class="label"><span class="num">02</span><h2>Featured: Senior Capstone</h2><span class="rule"></span></div>
+    <div class="spotlight">
+      <span class="ribbon mono">Industry-Sponsored</span>
+      <div>
+        <h3>Spillage-Safe Incident Response AI</h3>
+        <span class="where mono">Senior Capstone · Sponsored by August Schell · Fall 2026–Present</span>
+        <p>Collaborating on a five-member team designing a private, AI-assisted incident response system for Controlled Unclassified Information (CUI) spillage — built to run on customer-controlled infrastructure.</p>
+        <ul>
+          <li>Integrating Cisco Foundation-Sec and Splunk Enterprise with organizational playbooks inside a proposed AWS VPC.</li>
+          <li>Contributing to VPN-restricted access, default-deny firewall rules, and network isolation design.</li>
+          <li>Helping plan validation using flow logs, packet captures, and simulated data-exfiltration tests.</li>
+          <li>Co-authored the team's Readiness Assessment Framework.</li>
+        </ul>
+        <div class="roles">
+          <span>Sponsor liaison</span>
+          <span>Rotating team lead</span>
+          <span>System architecture lead</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="label"><span class="num">03</span><h2>Education &amp; Achievements</h2><span class="rule"></span></div>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <span class="mono">George Mason University</span>
+        <h3>B.S. Cybersecurity Engineering</h3>
+        <p>GPA: 3.83 / 4.00 · Expected December 2027</p>
+        <p style="margin-top:10px;">Admitted to the Accelerated M.S. in Cybersecurity Engineering, expected 2028.</p>
+      </div>
+      <div class="achieve-card">
+        <span class="mono">Dean's List</span>
+        <h3>Four consecutive semesters</h3>
+        <ul>
+          <li>Fall 2024</li>
+          <li>Spring 2025</li>
+          <li>Fall 2025</li>
+          <li>Spring 2026</li>
+        </ul>
+      </div>
+      <div class="achieve-card">
+        <span class="mono">Scholarship</span>
+        <h3>Saudi Arabian Cultural Mission (SACM) Scholarship</h3>
+        <p>Government-sponsored scholarship supporting undergraduate study in the United States.</p>
+      </div>
+      <div class="achieve-card">
+        <span class="mono">Coursework</span>
+        <h3>Core technical foundation</h3>
+        <p>Secure Software Development, Systems Security, Cryptography Fundamentals, Wireless Network Security, Critical Infrastructure Protection, Senior Capstone Design.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label"><span class="num">04</span><h2>Certifications</h2><span class="rule"></span></div>
+    <div class="cert-row">
+      <span class="cert-mark">✓</span>
+      <div>
+        <h3>Google Cybersecurity Professional Certificate</h3>
+        <span class="mono">Google · Coursera</span>
+      </div>
+    </div>
+  </section>
+
   <section id="projects" class="reveal">
-    <div class="label"><span class="num">02</span><h2>Technical Projects</h2><span class="rule"></span></div>
+    <div class="label"><span class="num">05</span><h2>Technical Projects</h2><span class="rule"></span></div>
     <div class="files">
       <article class="file">
         <span class="tab mono">File 101</span>
@@ -320,7 +469,7 @@
           <h3>Web App Security — GreenThumb</h3>
           <span class="where mono">CYSE 411 · Secure Software Engineering</span>
           <p>Found and patched SQL injection and reflected/stored/DOM-based XSS in a vulnerable Node.js app, then hardened sessions with HttpOnly/SameSite cookies and a Content-Security-Policy. Wrote exploit scripts to prove each fix.</p>
-          <a class="repo-link" href="https://github.com/mahaalsalhi/ASSIG3-SUM26">View repo →</a>
+          <a class="repo-link" href="https://github.com/mahaalsalhi/ASSIG3-SUM26" target="_blank" rel="noopener">View repo →</a>
         </div>
       </article>
       <article class="file">
@@ -330,7 +479,7 @@
           <h3>Web App Security — CampusSwap</h3>
           <span class="where mono">CYSE 411 · Secure Software Engineering</span>
           <p>Closed a SQL injection auth bypass, a stored-XSS cookie-theft path, and a CSRF vulnerability on a funds-transfer endpoint using parameterized queries, output encoding, and a synchronizer token pattern.</p>
-          <a class="repo-link" href="https://github.com/mahaalsalhi/CYSE411-Assignment4">View repo →</a>
+          <a class="repo-link" href="https://github.com/mahaalsalhi/CYSE411-Assignment4" target="_blank" rel="noopener">View repo →</a>
         </div>
       </article>
       <article class="file">
@@ -346,17 +495,8 @@
   </section>
 
   <section id="work" class="reveal">
-    <div class="label"><span class="num">03</span><h2>Selected Work</h2><span class="rule"></span></div>
+    <div class="label"><span class="num">06</span><h2>Selected Work</h2><span class="rule"></span></div>
     <div class="files">
-      <article class="file">
-        <span class="tab mono">File 001</span>
-        <div class="body">
-          <span class="stamp mono">In progress</span>
-          <h3>Spillage-Safe Incident Response AI</h3>
-          <span class="where mono">Senior Capstone · Industry-sponsored</span>
-          <p>Designing secure, AI-assisted incident response for Controlled Unclassified Information (CUI) spillage, with AI that runs on customer-controlled systems. I've served as sponsor liaison, team lead, and system architecture lead, and co-authored the Readiness Assessment Framework.</p>
-        </div>
-      </article>
       <article class="file">
         <span class="tab mono">File 002</span>
         <div class="body">
@@ -379,7 +519,15 @@
   </section>
 
   <section class="reveal">
-    <div class="label"><span class="num">04</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="label"><span class="num">07</span><h2>Insights &amp; Research</h2><span class="rule"></span></div>
+    <div class="insights-placeholder">
+      <span class="mono">Coming soon</span>
+      <p>This section will feature original articles and research notes on AI governance, cyber policy, and security engineering as they're published.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label"><span class="num">08</span><h2>Skills</h2><span class="rule"></span></div>
     <div class="skills-grid">
       <div>
         <span class="mono">Languages</span>
@@ -397,26 +545,36 @@
   </section>
 
   <section class="reveal">
-    <div class="label"><span class="num">05</span><h2>Community</h2><span class="rule"></span></div>
-    <div class="lead">
-      <span class="big">5+</span>
-      <div>
-        <span class="mono">Saudi Student Association · GMU · 2025</span>
-        <h3>Events planned and organized</h3>
-        <p>Including Saudi National Day, a Saudi cultural showcase, and member gatherings that helped students feel at home.</p>
+    <div class="label"><span class="num">09</span><h2>Leadership &amp; Engagement</h2><span class="rule"></span></div>
+    <div class="lead-grid">
+      <div class="lead">
+        <span class="big">K–12</span>
+        <div>
+          <span class="mono">OSSE Student Ambassador (Volunteer) · GMU · Nov 2026–Present</span>
+          <h3>Supporting K–12 STEM outreach</h3>
+          <p>Volunteering to support STEM outreach programs for K–12 students.</p>
+        </div>
+      </div>
+      <div class="lead">
+        <span class="big">5+</span>
+        <div>
+          <span class="mono">Saudi Student Association · GMU · Jan–Sep 2025</span>
+          <h3>Events planned and organized</h3>
+          <p>Including Saudi National Day, a Saudi cultural showcase, and member gatherings that helped students feel at home.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact reveal">
-    <div class="label"><span class="num">06</span><h2>Contact</h2><span class="rule"></span></div>
+    <div class="label"><span class="num">10</span><h2>Contact</h2><span class="rule"></span></div>
     <div class="envelope">
       <h2>Let's build something<br><em>worth trusting.</em></h2>
       <div class="links mono">
         <a href="mailto:mahalsalhii@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/maha-b-alsalhi-50700231b">LinkedIn</a>
-        <a href="https://github.com/mahaalsalhi">GitHub</a>
-        <a class="solid" href="resume.pdf">Résumé (PDF)</a>
+        <a class="solid" href="https://www.linkedin.com/in/maha-b-alsalhi-50700231b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/mahaalsalhi" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume.pdf">Résumé (PDF)</a>
       </div>
       <div class="postmark mono">Open to<br>2027<br>internships</div>
     </div>
